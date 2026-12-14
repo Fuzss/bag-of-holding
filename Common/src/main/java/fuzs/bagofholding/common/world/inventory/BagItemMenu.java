@@ -3,17 +3,17 @@ package fuzs.bagofholding.common.world.inventory;
 import fuzs.bagofholding.common.init.ModRegistry;
 import fuzs.iteminteractions.common.api.v2.world.item.storage.ContainerStorage;
 import fuzs.iteminteractions.common.api.v2.world.item.storage.ItemStorageHolder;
-import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import fuzs.puzzleslib.common.api.container.v1.ContainerMenuHelper;
 import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.world.Container;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.*;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -40,47 +40,7 @@ public class BagItemMenu extends ChestMenu {
                 inventory,
                 container,
                 holder.storage() instanceof ContainerStorage storage ? storage.getInventoryHeight() : 0);
-        setSlotLocked(this, hand.asEquipmentSlot());
-    }
-
-    /**
-     * TODO replace with method from Puzzles Lib
-     */
-    @Deprecated
-    public static void setSlotLocked(AbstractContainerMenu containerMenu, EquipmentSlot slot) {
-        for (int slotNum = 0; slotNum < containerMenu.slots.size(); slotNum++) {
-            Slot originalSlot = containerMenu.slots.get(slotNum);
-            if (originalSlot.container instanceof Inventory inventory && originalSlot.getContainerSlot() == getSlotNum(
-                    inventory,
-                    slot)) {
-                NonInteractiveResultSlot updatedSlot = new NonInteractiveResultSlot(originalSlot.container,
-                        originalSlot.getContainerSlot(),
-                        originalSlot.x,
-                        originalSlot.y) {
-                    @Override
-                    public boolean isFake() {
-                        return false;
-                    }
-                };
-                updatedSlot.index = originalSlot.index;
-                containerMenu.slots.set(slotNum, updatedSlot);
-                break;
-            }
-        }
-    }
-
-    /**
-     * TODO replace with method from Puzzles Lib
-     */
-    @Deprecated
-    public static int getSlotNum(Inventory inventory, EquipmentSlot slot) {
-        for (Int2ObjectMap.Entry<EquipmentSlot> entry : Inventory.EQUIPMENT_SLOT_MAPPING.int2ObjectEntrySet()) {
-            if (entry.getValue() == slot) {
-                return entry.getIntKey();
-            }
-        }
-
-        return inventory.getSelectedSlot();
+        ContainerMenuHelper.setSlotLocked(this, hand.asEquipmentSlot());
     }
 
     @Override

@@ -9,7 +9,7 @@ public class ItemStorageSlot extends Slot {
     private final ItemStorageHolder holder;
 
     public ItemStorageSlot(ItemStorageHolder holder, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.CONTAINER);
         this.holder = holder;
     }
 

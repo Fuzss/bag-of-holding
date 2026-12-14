@@ -5,7 +5,7 @@ import fuzs.bagofholding.common.data.ModItemStorageProvider;
 import fuzs.bagofholding.common.data.recipes.ModRecipeProvider;
 import fuzs.bagofholding.common.data.tags.ModEnchantmentTagsProvider;
 import fuzs.bagofholding.common.data.tags.ModItemTagsProvider;
-import fuzs.bagofholding.common.init.ModRegistry;
+import fuzs.bagofholding.common.init.ModEnchantments;
 import fuzs.bagofholding.neoforge.init.NeoForgeModRegistry;
 import fuzs.iteminteractions.common.api.v2.world.item.storage.ItemStorage;
 import fuzs.puzzleslib.common.api.core.v1.ModConstructor;
@@ -20,8 +20,8 @@ public class BagOfHoldingNeoForge {
         NeoForgeModRegistry.bootstrap();
         ModConstructor.construct(BagOfHolding.MOD_ID, BagOfHolding::new);
         DataProviderBuilder.of(BagOfHolding.MOD_ID)
-                .add(Registries.ENCHANTMENT, ModRegistry::bootstrapEnchantments)
-                .add(ItemStorage.Definition.REGISTRY_KEY, new ModItemStorageProvider())
+                .addWorldBootstrap(Registries.ENCHANTMENT, ModEnchantments::bootstrap)
+                .addWorldBootstrap(ItemStorage.Definition.REGISTRY_KEY, new ModItemStorageProvider())
                 .addProvider(ModItemTagsProvider::new, ModEnchantmentTagsProvider::new)
                 .addRecipeProvider(ModRecipeProvider::new);
     }

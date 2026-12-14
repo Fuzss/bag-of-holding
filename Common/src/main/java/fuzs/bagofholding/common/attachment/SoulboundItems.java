@@ -1,6 +1,7 @@
 package fuzs.bagofholding.common.attachment;
 
 import com.mojang.serialization.Codec;
+import fuzs.bagofholding.common.init.ModEnchantments;
 import fuzs.bagofholding.common.init.ModRegistry;
 import fuzs.puzzleslib.common.api.event.v1.core.EventResult;
 import fuzs.puzzleslib.common.api.item.v2.EnchantingHelper;
@@ -31,7 +32,7 @@ public record SoulboundItems(List<ItemStack> items) {
             ByteBufCodecs.collection(NonNullList::createWithCapacity)).map(SoulboundItems::new, SoulboundItems::items);
 
     public static SoulboundItems createFromDrops(ServerPlayer serverPlayer, Collection<ItemEntity> drops) {
-        Holder<Enchantment> enchantment = EnchantingHelper.lookup(serverPlayer, ModRegistry.PRESERVATION_ENCHANTMENT);
+        Holder<Enchantment> enchantment = EnchantingHelper.lookup(serverPlayer, ModEnchantments.PRESERVATION_ENCHANTMENT);
         List<ItemStack> items = drops.stream()
                 .filter((ItemEntity itemEntity) -> {
                     return EnchantmentHelper.getItemEnchantmentLevel(enchantment, itemEntity.getItem()) > 0;

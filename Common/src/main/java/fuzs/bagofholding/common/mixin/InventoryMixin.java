@@ -1,6 +1,6 @@
 package fuzs.bagofholding.common.mixin;
 
-import fuzs.bagofholding.common.init.ModRegistry;
+import fuzs.bagofholding.common.init.ModTags;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,7 +13,7 @@ abstract class InventoryMixin {
 
     @Inject(method = "isUsableForCrafting", at = @At("HEAD"), cancellable = true)
     private static void isUsableForCrafting(ItemStack item, CallbackInfoReturnable<Boolean> callback) {
-        if (item.is(ModRegistry.RECIPES_IGNORE_COMPONENTS_ITEM_TAG)) {
+        if (item.is(ModTags.Items.RECIPES_IGNORE_COMPONENTS_ITEM_TAG)) {
             callback.setReturnValue(true);
         }
     }

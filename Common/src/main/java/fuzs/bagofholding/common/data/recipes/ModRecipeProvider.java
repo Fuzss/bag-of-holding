@@ -1,10 +1,10 @@
 package fuzs.bagofholding.common.data.recipes;
 
 import fuzs.bagofholding.common.BagOfHolding;
-import fuzs.bagofholding.common.init.ModRegistry;
+import fuzs.bagofholding.common.init.ModItems;
 import fuzs.puzzleslib.common.api.data.v3.recipes.AbstractRecipeProvider;
 import fuzs.puzzleslib.common.api.data.v3.recipes.TransmuteShapedRecipeBuilder;
-import fuzs.puzzleslib.common.api.init.v3.registry.ContentRegistrationHelper;
+import fuzs.puzzleslib.common.api.init.v4.ContentRegistrationHelper;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -29,7 +29,7 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
 
     @Override
     public void buildRecipes() {
-        ShapedRecipeBuilder.shaped(this.itemLookup, RecipeCategory.TOOLS, ModRegistry.LEATHER_BAG_OF_HOLDING_ITEM.value())
+        ShapedRecipeBuilder.shaped(this.itemLookup, RecipeCategory.TOOLS, ModItems.LEATHER_BAG_OF_HOLDING_ITEM.value())
                 .define('C', Blocks.CHEST)
                 .define('S', Items.STRING)
                 .define('I', Items.LEATHER)
@@ -44,34 +44,34 @@ public class ModRecipeProvider extends AbstractRecipeProvider {
         TransmuteShapedRecipeBuilder.shaped(resourceKey,
                         this.itemLookup,
                         RecipeCategory.TOOLS,
-                        ModRegistry.IRON_BAG_OF_HOLDING_ITEM.value())
-                .define('C', ModRegistry.LEATHER_BAG_OF_HOLDING_ITEM.value())
+                        ModItems.IRON_BAG_OF_HOLDING_ITEM.value())
+                .define('C', ModItems.LEATHER_BAG_OF_HOLDING_ITEM.value())
                 .define('S', Items.STRING)
                 .define('I', Items.IRON_INGOT)
                 .define('G', Items.DIAMOND)
                 .define('W', ItemTags.WOOL)
-                .input(ModRegistry.LEATHER_BAG_OF_HOLDING_ITEM.value())
+                .input(ModItems.LEATHER_BAG_OF_HOLDING_ITEM.value())
                 .pattern("SGS")
                 .pattern("ICI")
                 .pattern("WIW")
-                .unlockedBy(getHasName(ModRegistry.LEATHER_BAG_OF_HOLDING_ITEM.value()),
-                        this.has(ModRegistry.LEATHER_BAG_OF_HOLDING_ITEM.value()))
+                .unlockedBy(getHasName(ModItems.LEATHER_BAG_OF_HOLDING_ITEM.value()),
+                        this.has(ModItems.LEATHER_BAG_OF_HOLDING_ITEM.value()))
                 .save(this.output);
         TransmuteShapedRecipeBuilder.shaped(resourceKey,
                         this.itemLookup,
                         RecipeCategory.TOOLS,
-                        ModRegistry.GOLDEN_BAG_OF_HOLDING_ITEM.value())
-                .define('C', ModRegistry.IRON_BAG_OF_HOLDING_ITEM.value())
+                        ModItems.GOLDEN_BAG_OF_HOLDING_ITEM.value())
+                .define('C', ModItems.IRON_BAG_OF_HOLDING_ITEM.value())
                 .define('S', Items.STRING)
                 .define('I', Items.GOLD_INGOT)
                 .define('G', Items.AMETHYST_SHARD)
                 .define('W', ItemTags.WOOL)
-                .input(ModRegistry.IRON_BAG_OF_HOLDING_ITEM.value())
+                .input(ModItems.IRON_BAG_OF_HOLDING_ITEM.value())
                 .pattern("SGS")
                 .pattern("ICI")
                 .pattern("WIW")
-                .unlockedBy(getHasName(ModRegistry.IRON_BAG_OF_HOLDING_ITEM.value()),
-                        this.has(ModRegistry.IRON_BAG_OF_HOLDING_ITEM.value()))
+                .unlockedBy(getHasName(ModItems.IRON_BAG_OF_HOLDING_ITEM.value()),
+                        this.has(ModItems.IRON_BAG_OF_HOLDING_ITEM.value()))
                 .save(this.output);
     }
 }

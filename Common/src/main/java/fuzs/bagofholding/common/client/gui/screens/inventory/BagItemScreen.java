@@ -2,9 +2,9 @@ package fuzs.bagofholding.common.client.gui.screens.inventory;
 
 import fuzs.bagofholding.common.world.inventory.BagItemMenu;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.ContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,9 +26,9 @@ public class BagItemScreen extends AbstractContainerScreen<BagItemMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
-        graphics.blit(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
+        graphics.blit(GuiPipeline.TEXTURED,
                 CONTAINER_BACKGROUND,
                 this.leftPos,
                 this.topPos,
@@ -39,7 +39,7 @@ public class BagItemScreen extends AbstractContainerScreen<BagItemMenu> {
                 256,
                 256);
         for (int row = 0; row < this.containerRows; row++) {
-            graphics.blit(RenderPipelines.GUI_TEXTURED,
+            graphics.blit(GuiPipeline.TEXTURED,
                     CONTAINER_BACKGROUND,
                     this.leftPos,
                     this.topPos + row * AbstractContainerMenu.SLOT_SIZE + 17,
@@ -51,7 +51,7 @@ public class BagItemScreen extends AbstractContainerScreen<BagItemMenu> {
                     256);
         }
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED,
+        graphics.blit(GuiPipeline.TEXTURED,
                 CONTAINER_BACKGROUND,
                 this.leftPos,
                 this.topPos + this.containerRows * AbstractContainerMenu.SLOT_SIZE + 17,

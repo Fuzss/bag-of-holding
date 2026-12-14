@@ -1,6 +1,6 @@
 package fuzs.bagofholding.common.data.tags;
 
-import fuzs.bagofholding.common.init.ModRegistry;
+import fuzs.bagofholding.common.init.ModEnchantments;
 import fuzs.puzzleslib.common.api.data.v3.core.DataProviderContext;
 import fuzs.puzzleslib.common.api.data.v3.tags.AbstractTagsProvider;
 import net.minecraft.core.HolderLookup;
@@ -16,6 +16,6 @@ public class ModEnchantmentTagsProvider extends AbstractTagsProvider<Enchantment
 
     @Override
     public void addTags(HolderLookup.Provider registries) {
-        this.tag(EnchantmentTags.NON_TREASURE).add(ModRegistry.PRESERVATION_ENCHANTMENT);
+        this.tag(EnchantmentTags.NON_TREASURE).add(ModEnchantments.PRESERVATION_ENCHANTMENT);
     }
 }
